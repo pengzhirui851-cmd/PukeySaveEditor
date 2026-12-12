@@ -1,0 +1,13 @@
+﻿/build/
+/dist/
+/Backups/
+*.exe
+*.zip
+*.sav
+*.bak
+*.tmp
+*.pdb
+*.user
+.vs/
+Thumbs.db
+Desktop.ini

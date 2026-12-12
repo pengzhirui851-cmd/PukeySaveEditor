@@ -4,6 +4,8 @@
 
 用于 [Steam 版《酒鬼女神的酒诡》](https://store.steampowered.com/app/4150720/?l=schinese) 的非官方中文存档修改器。可分别调整金币、酒量上限、玩家等级和累计经验，写入前会显示变更清单并自动备份。
 
+**想在对局中修改？** [实时版 v1.1.0-beta.1](https://github.com/pengzhirui851-cmd/PukeySaveEditor/releases/tag/v1.1.0-beta.1) 是独立程序，支持当前醉酒度和金币锁定。仅适配 Steam 构建 27263398。[实时版使用说明与测试范围](Live/README.md)
+
 ![中文界面预览，使用模拟存档](docs/preview.png)
 
 ## 开始使用

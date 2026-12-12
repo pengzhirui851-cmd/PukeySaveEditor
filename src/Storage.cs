@@ -67,9 +67,10 @@ namespace Pukey
             }
             return false;
         }
+        internal bool IsBusy { get { return busy(); } }
         private void EnsureIdle()
         {
-            if (busy()) throw new IOException("游戏正在运行。请退出游戏，等 Steam 云同步完成后重新读取。");
+            if (IsBusy) throw new IOException("游戏正在运行。请退出游戏，等 Steam 云同步完成后重新读取。");
         }
         private static void GuardPath(string path)
         {
@@ -160,6 +161,16 @@ namespace Pukey
             CheckUnchanged(expected.Bytes, now.Bytes);
             Backup(now.Bytes, "manual");
         }
+#if LIVE_EDITOR
+        // While the game is running the live edition may only copy the on-disk
+        // save to a new backup. The offline editor can restore it after exit.
+        internal void BeforeLiveEdit()
+        {
+            var snapshot = Load();
+            CheckUnchanged(snapshot.Bytes, ReadBytes(FileName));
+            Backup(snapshot.Bytes, "auto");
+        }
+#endif
         internal void Apply(SaveData expected, IDictionary<string, int> changes)
         {
             byte[] next = expected.Patch(changes);

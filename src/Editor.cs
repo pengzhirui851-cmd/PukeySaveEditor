@@ -126,7 +126,7 @@ namespace Pukey
         private void CheckGame()
         {
             bool was=busy;
-            try { busy=Storage.GameRunning(); }
+            try { busy=store.IsBusy; }
             catch { busy=true; }
             if (busy!=was)
             {

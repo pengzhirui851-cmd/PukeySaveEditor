@@ -1,5 +1,7 @@
 ﻿/build/
 /dist/
+/Live/build/
+/Live/dist/
 /Backups/
 *.exe
 *.zip
